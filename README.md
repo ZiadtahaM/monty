@@ -1,6 +1,6 @@
 # Monty 0.98 Bytecode Interpreter in C
 
-A lightweight, high-performance bytecode interpreter written in C that parses and executes Monty 0.98 scripting files operating on a unique dual-mode LIFO Stack and FIFO Queue data structure.
+A lightweight bytecode interpreter written in C that parses and executes Monty 0.98 scripting files operating on a unique dual-mode LIFO Stack and FIFO Queue data structure.
 
 ```mermaid
 graph TD
