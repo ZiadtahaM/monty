@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>monty</title>
+<style>
+body{margin:0;background:#0d1117;color:#e6edf3;font-family:-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif;line-height:1.6}
+main{max-width:860px;margin:0 auto;padding:48px 24px}
+h1{font-size:2rem;margin:0 0 8px}
+.desc{color:#9da7b3;font-size:1.1rem;margin:0 0 8px}
+.forknote{background:#1c2129;border:1px solid #30363d;border-radius:8px;padding:10px 14px;color:#9da7b3;font-size:.9rem;margin:16px 0}
+.forknote a{color:#6ea8fe}
+article{background:#161b22;border:1px solid #30363d;border-radius:10px;padding:24px 28px;margin-top:20px}
+article h1,article h2,article h3{margin-top:1.2em}
+article a{color:#6ea8fe}
+article img{max-width:100%}
+article pre{background:#0d1117;padding:12px;border-radius:8px;overflow-x:auto}
+article code{background:#1c2129;padding:2px 6px;border-radius:4px;font-size:.9em}
+article pre code{background:none;padding:0}
+footer{margin-top:28px;font-size:.95rem}
+footer a{color:#6ea8fe;text-decoration:none;border:1px solid #30363d;border-radius:8px;padding:10px 16px;display:inline-block}
+</style></head><body><main>
+<h1>monty</h1>
+<p class="desc">Monty 0.98 Bytecode interpreter written in C utilizing dual LIFO Stack and FIFO </p>
+
+<article><h1>Monty 0.98 Bytecode Interpreter in C</h1>
+<p>A lightweight bytecode interpreter written in C that parses and executes Monty 0.98 scripting files operating on a unique dual-mode LIFO Stack and FIFO Queue data structure.</p>
+<div class="highlight highlight-source-mermaid"><pre class="notranslate"><span class="pl-k">graph</span> <span class="pl-c1">TD</span>
+    <span class="pl-ent">Script</span><span class="pl-s"><span class="pl-pds"><span class="pl-sg">[</span></span>Monty Bytecode File .m<span class="pl-pds"><span class="pl-sg">]</span></span></span> <span class="pl-k">--&gt;</span> <span class="pl-ent">Parser</span><span class="pl-s"><span class="pl-pds"><span class="pl-sg">[</span></span>File Reader &amp; Opcode Tokenizer<span class="pl-pds"><span class="pl-sg">]</span></span></span>
+    <span class="pl-ent">Parser</span> <span class="pl-k">--&gt;</span> <span class="pl-ent">Dispatcher</span><span class="pl-s"><span class="pl-pds"><span class="pl-sg">[</span></span>Opcode Dispatch Table: instruction_t<span class="pl-pds"><span class="pl-sg">]</span></span></span>
+    <span class="pl-ent">Dispatcher</span> <span class="pl-k">--&gt;</span><span class="pl-k">|</span><span class="pl-s">push</span><span class="pl-k">|</span> <span class="pl-ent">OpPush</span><span class="pl-s"><span class="pl-pds"><span class="pl-sg">[</span></span>Stack Push Node<span class="pl-pds"><span class="pl-sg">]</span></span></span>
+    <span class="pl-ent">Dispatcher</span> <span class="pl-k">--&gt;</span><span class="pl-k">|</span><span class="pl-s">pall</span><span class="pl-k">|</span> <span class="pl-ent">OpPall</span><span class="pl-s"><span class="pl-pds"><span class="pl-sg">[</span></span>Print All Nodes<span class="pl-pds"><span class="pl-sg">]</span></span></span>
+    <span class="pl-ent">Dispatcher</span> <span class="pl-k">--&gt;</span><span class="pl-k">|</span><span class="pl-s">pint</span><span class="pl-k">|</span> <span class="pl-ent">OpPint</span><span class="pl-s"><span class="pl-pds"><span class="pl-sg">[</span></span>Print Top Node<span class="pl-pds"><span class="pl-sg">]</span></span></span>
+    <span class="pl-ent">Dispatcher</span> <span class="pl-k">--&gt;</span><span class="pl-k">|</span><span class="pl-s">pop</span><span class="pl-k">|</span> <span class="pl-ent">OpPop</span><span class="pl-s"><span class="pl-pds"><span class="pl-sg">[</span></span>Remove Top Node<span class="pl-pds"><span class="pl-sg">]</span></span></span>
+    <span class="pl-ent">Dispatcher</span> <span class="pl-k">--&gt;</span><span class="pl-k">|</span><span class="pl-s">swap</span><span class="pl-k">|</span> <span class="pl-ent">OpSwap</span><span class="pl-s"><span class="pl-pds"><span class="pl-sg">[</span></span>Swap Top Two Nodes<span class="pl-pds"><span class="pl-sg">]</span></span></span>
+    <span class="pl-ent">Dispatcher</span> <span class="pl-k">--&gt;</span><span class="pl-k">|</span><span class="pl-s">add</span><span class="pl-k">|</span> <span class="pl-ent">OpAdd</span><span class="pl-s"><span class="pl-pds"><span class="pl-sg">[</span></span>Add Top Two Nodes<span class="pl-pds"><span class="pl-sg">]</span></span></span>
+    <span class="pl-ent">Dispatcher</span> <span class="pl-k">--&gt;</span><span class="pl-k">|</span><span class="pl-s">nop</span><span class="pl-k">|</span> <span class="pl-ent">OpNop</span><span class="pl-s"><span class="pl-pds"><span class="pl-sg">[</span></span>No Operation<span class="pl-pds"><span class="pl-sg">]</span></span></span>
+    <span class="pl-ent">OpPush</span> <span class="pl-k">--&gt;</span> <span class="pl-ent">DoublyList</span><span class="pl-s"><span class="pl-pds"><span class="pl-sg">[(</span></span>Doubly Linked List: stack_t<span class="pl-pds"><span class="pl-sg">)]</span></span></span>
+    <span class="pl-ent">OpPop</span> <span class="pl-k">--&gt;</span> <span class="pl-ent">DoublyList</span></pre></div>
+<h2>Architecture</h2>
+<p>The interpreter reads Monty bytecode instructions line-by-line from a script file, tokenizes the opcode and optional arguments, and invokes the matching function pointer from an opcode lookup table.</p>
+<h3>Data Structures</h3>
+<p>The underlying memory model uses a doubly-linked list (<code class="notranslate">stack_t</code>):</p>
+<div class="highlight highlight-source-c"><pre class="notranslate"><span class="pl-k">typedef</span> <span class="pl-k">struct</span> <span class="pl-smi">stack_s</span>
+{
+    <span class="pl-smi">int</span> <span class="pl-c1">n</span>;
+    <span class="pl-k">struct</span> <span class="pl-smi">stack_s</span> <span class="pl-c1">*</span><span class="pl-c1">prev</span>;
+    <span class="pl-k">struct</span> <span class="pl-smi">stack_s</span> <span class="pl-c1">*</span><span class="pl-c1">next</span>;
+} <span class="pl-smi">stack_t</span>;</pre></div>
+<h3>Supported Opcodes</h3>
+<ul>
+<li><code class="notranslate">push &lt;int&gt;</code>: Pushes an integer onto the top of the stack.</li>
+<li><code class="notranslate">pall</code>: Prints all values on the stack starting from the top.</li>
+<li><code class="notranslate">pint</code>: Prints the value at the top of the stack followed by a newline.</li>
+<li><code class="notranslate">pop</code>: Removes the top element of the stack.</li>
+<li><code class="notranslate">swap</code>: Swaps the top two elements of the stack.</li>
+<li><code class="notranslate">add</code>: Adds the top two elements of the stack, storing the result in the second element.</li>
+<li><code class="notranslate">nop</code>: Does not do anything.</li>
+</ul>
+<h2>Compilation &amp; Execution</h2>
+<div class="highlight highlight-source-shell"><pre class="notranslate">gcc -Wall -Werror -Wextra -pedantic -std=gnu89 <span class="pl-k">*</span>.c -o monty
+./monty bytecodes/00.m</pre></div></article>
+<footer><a href="https://github.com/ZiadtahaM/monty">View on GitHub</a></footer>
+</main></body></html>
